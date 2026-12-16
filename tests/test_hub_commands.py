@@ -277,11 +277,13 @@ def test_update_climate_schedules_selector_on_event_loop(comelit_hub):
     comelit_hub.update_climate("DOM#CL#1", "Living", data)
     selector = comelit_hub.climate_selects["DOM#CL#1"]
     comelit_hub.select_add_entities.assert_called_once_with([selector])
+    assert selector.state == "AUTO"
 
     selector.schedule_update_ha_state = Mock()
     comelit_hub.climates["comelit_climate_living"].schedule_update_ha_state = Mock()
     comelit_hub.update_climate("DOM#CL#1", "Living", {**data, "auto_man": "2"})
     assert selector.current_option == "MANUALE"
+    assert selector.state == "MANUALE"
 
 
 def test_update_climate_rejects_non_climate_ids(comelit_hub):
