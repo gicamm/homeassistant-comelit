@@ -35,6 +35,12 @@ class ComelitClimateSelect(ComelitDevice, SelectEntity):
         return OPTIONS
 
     @property
+    def state(self):
+        # ComelitDevice.state (first in the MRO) returns self._state, which a
+        # selector never sets: use SelectEntity's, derived from current_option.
+        return SelectEntity.state.fget(self)
+
+    @property
     def current_option(self):
         return STATE_TO_OPTION.get(self._auto_man)
 
