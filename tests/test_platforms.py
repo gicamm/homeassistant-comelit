@@ -128,7 +128,10 @@ def comelit_climate(climate_state):
 
 
 def test_climate_properties(comelit_climate):
-    assert comelit_climate.extra_state_attributes == {"comelit_auto_man": 2}
+    assert comelit_climate.extra_state_attributes == {
+        "comelit_auto_man": 2,
+        "comelit_season": "winter",
+    }
     assert comelit_climate.hvac_modes == [HVACMode.HEAT, HVACMode.COOL, HVACMode.OFF]
     assert comelit_climate.target_temperature == 21.0
     assert comelit_climate.current_temperature == 20.5
