@@ -471,7 +471,7 @@ class ComelitHub:
             auto_man = int(data["auto_man"])
             is_enabled = auto_man == 2
             is_winter_season = bool(int(data[HubFields.WINTER_SEASON]))
-            status = bool(int(data[HubFields.STATUS]))
+            status = bool(int(data[HubFields.STATUS]) & 1)
             state_dict = {
                 "auto_man": auto_man,
                 "is_enabled": is_enabled,
