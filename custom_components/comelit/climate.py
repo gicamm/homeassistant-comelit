@@ -35,7 +35,9 @@ class ComelitClimate(ComelitDevice, ClimateEntity):
     def extra_state_attributes(self):
         return {
             "comelit_auto_man": self._state.get("auto_man"),
-            "comelit_season": "winter" if self._state.get("is_winter_season") else "summer",
+            "comelit_season": "winter"
+            if self._state.get("is_winter_season")
+            else "summer",
         }
 
     @property
